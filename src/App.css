@@ -1,0 +1,318 @@
+/* ========================================================================== */
+/* CONTENEUR PRINCIPAL DE L'APPLICATION                                        */
+/* ========================================================================== */
+.App {
+  min-height: 100vh; /* Occupe au minimum toute la hauteur de l'écran */
+}
+
+/* ========================================================================== */
+/* EN-TÊTE (HEADER) : Bandeau bleu en haut de la page                         */
+/* ========================================================================== */
+.header {
+  background: linear-gradient(135deg, #0056b3 0%, #00a8cc 100%); /* Dégradé bleu foncé → bleu clair à 135° */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Ombre légère sous le header */
+  padding: 25px 5%;
+  margin-bottom: 40px;
+}
+
+/* Centre le contenu du header et limite sa largeur max */
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto; /* Centrage horizontal automatique */
+  display: flex;
+  justify-content: center; /* Centre le titre au milieu */
+}
+
+/* Style du titre h1 dans le header */
+.header h1 {
+  font-size: 2rem;
+  margin: 0;
+  display: flex; /* Flexbox pour aligner l'icône et le texte sur la même ligne */
+  align-items: center; /* Centrage vertical de l'icône avec le texte */
+  gap: 15px; /* Espace entre l'icône et le texte */
+  font-weight: 800;
+  color: white; /* Texte blanc pour contraster avec le fond bleu */
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2); /* Légère ombre pour améliorer la lisibilité */
+}
+
+/* Icône globe à côté du titre */
+.icon-title {
+  color: white; /* Icône en blanc également */
+}
+
+/* ========================================================================== */
+/* CONTENU PRINCIPAL (MAIN) : Zone centrale de la page                        */
+/* ========================================================================== */
+main {
+  padding: 0 5%;
+  max-width: 1400px;
+  margin: 0 auto; /* Centrage horizontal */
+}
+
+/* ========================================================================== */
+/* BARRE DE RECHERCHE + FILTRE PAR RÉGION                                     */
+/* ========================================================================== */
+
+/* Conteneur flex qui place la barre de recherche et le select côte à côte */
+.search-filter-container {
+  display: flex;
+  justify-content: space-between; /* Recherche à gauche, filtre à droite */
+  margin-bottom: 40px;
+  flex-wrap: wrap; /* Passe à la ligne sur petit écran */
+  gap: 20px;
+}
+
+/* Wrapper de la barre de recherche (position relative pour positionner l'icône loupe) */
+.search-wrapper {
+  position: relative; /* Nécessaire pour positionner l'icône en absolute à l'intérieur */
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Icône loupe positionnée à l'intérieur de l'input, à gauche */
+.search-icon {
+  position: absolute; /* Positionnée par rapport au .search-wrapper */
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%); /* Centrage vertical parfait */
+  color: #848484;
+}
+
+/* Champ de saisie de la recherche */
+.search-input {
+  width: 100%;
+  padding: 18px 20px 18px 60px; /* 60px à gauche pour laisser la place à l'icône loupe */
+  border: none;
+  border-radius: 5px;
+  box-shadow: 0 2px 9px rgba(0,0,0,0.05); /* Ombre subtile pour l'effet "carte flottante" */
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  color: #111517;
+}
+
+/* Couleur du texte placeholder ("Search for a country...") */
+.search-input::placeholder {
+  color: #c4c4c4;
+}
+
+/* Bordure visible quand l'input est sélectionné (focus) */
+.search-input:focus {
+  outline: 2px solid #e0e0e0;
+}
+
+/* Menu déroulant pour filtrer par région (Africa, Europe, etc.) */
+.region-select {
+  padding: 18px 20px;
+  border: none;
+  border-radius: 5px;
+  box-shadow: 0 2px 9px rgba(0,0,0,0.05);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer; /* Curseur "main" au survol pour indiquer que c'est cliquable */
+  background-color: white;
+  color: #111517;
+  min-width: 200px;
+}
+
+.region-select:focus {
+  outline: 2px solid #e0e0e0;
+}
+
+/* ========================================================================== */
+/* COMPTEUR DE PAYS (ex: "250 pays trouvés")                                  */
+/* ========================================================================== */
+.countries-count {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #848484; /* Gris discret */
+  margin-bottom: 20px;
+  margin-top: -20px;
+}
+
+/* ========================================================================== */
+/* GRILLE DES CARTES DE PAYS (PAGE D'ACCUEIL)                                 */
+/* ========================================================================== */
+
+/* Grille responsive : les cartes font minimum 260px et remplissent l'espace disponible */
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); /* Crée autant de colonnes que possible, min 260px chacune */
+  gap: 40px; /* Espacement entre les cartes */
+  padding-bottom: 50px;
+}
+
+/* ========================================================================== */
+/* CARTE INDIVIDUELLE D'UN PAYS                                               */
+/* ========================================================================== */
+.country-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 9px rgba(0,0,0,0.05);
+  overflow: hidden; /* Cache ce qui dépasse (coins arrondis du drapeau) */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animation fluide au survol */
+  cursor: pointer;
+}
+
+/* Animation au survol : la carte monte de 10px et l'ombre s'intensifie */
+.country-card:hover {
+  transform: translateY(-10px); /* Monte la carte de 10px */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Ombre plus forte = effet "soulevé" */
+}
+
+/* Image du drapeau dans la carte */
+.flag-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover; /* Remplit l'espace sans déformer l'image (recadre si nécessaire) */
+  border-bottom: 1px solid #f0f0f0; /* Séparation subtile entre le drapeau et le texte */
+}
+
+/* Zone de texte sous le drapeau (nom du pays, population, etc.) */
+.card-content {
+  padding: 25px 25px 35px 25px;
+}
+
+/* Nom du pays dans la carte */
+.card-content h2 {
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+/* Paragraphes d'info (Population, Région, Capitale) */
+.card-content p {
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+/* Labels en gras (ex: "Population:", "Region:") */
+.card-content strong {
+  font-weight: 600;
+}
+
+/* ========================================================================== */
+/* VUE DÉTAILLÉE DU PAYS (quand on clique sur une carte)                      */
+/* ========================================================================== */
+
+/* Conteneur global de la page détaillée */
+.country-details {
+  padding-bottom: 50px;
+}
+
+/* Bouton "← Retour" pour revenir à la liste */
+.back-btn {
+  display: inline-flex; /* Flex pour aligner l'icône flèche et le texte */
+  align-items: center;
+  gap: 10px;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  padding: 12px 25px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 40px;
+  transition: all 0.2s ease; /* Animation fluide sur toutes les propriétés */
+  color: #1e293b;
+}
+
+/* Au survol, le bouton glisse légèrement vers la gauche (effet visuel de "retour") */
+.back-btn:hover {
+  transform: translateX(-5px); /* Décale de 5px vers la gauche */
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+  background-color: #f8fafc;
+}
+
+/* Cadre blanc arrondi qui contient toutes les infos du pays */
+.details-wrapper {
+  background-color: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); /* Double ombre pour un effet de profondeur */
+}
+
+/* Grille : sur mobile = 1 colonne (drapeau puis infos), sur grand écran = 2 colonnes côte à côte */
+.details-container {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 seule colonne par défaut (mobile) */
+  gap: 50px;
+  align-items: center;
+}
+
+/* Media query : sur écran >= 900px, passe à 2 colonnes (drapeau | infos) */
+@media (min-width: 900px) {
+  .details-container {
+    grid-template-columns: 1fr 1fr; /* 2 colonnes égales côte à côte */
+    gap: 80px;
+  }
+}
+
+/* Grand drapeau dans la vue détaillée */
+.details-flag {
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1); /* Ombre pour donner du relief */
+  border-radius: 8px;
+}
+
+/* Nom du pays en grand dans la vue détaillée */
+.details-info h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+/* Conteneur des deux colonnes d'infos (Nom natif, Population... | Monnaie, Langues...) */
+.details-grid {
+  display: flex;
+  flex-direction: column; /* En colonne sur mobile */
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+/* Media query : sur écran >= 600px, les 2 colonnes d'infos passent côte à côte */
+@media (min-width: 600px) {
+  .details-grid {
+    flex-direction: row; /* Passe en ligne sur tablette/desktop */
+    justify-content: space-between;
+  }
+}
+
+/* Paragraphes dans les colonnes d'infos détaillées */
+.details-column p {
+  margin: 12px 0;
+  font-size: 1.05rem;
+  line-height: 1.6; /* Interligne confortable pour la lecture */
+}
+
+.details-column strong {
+  font-weight: 600;
+}
+
+/* ========================================================================== */
+/* BOUTON LIEN WIKIPEDIA                                                      */
+/* ========================================================================== */
+
+/* Bouton bleu "En savoir plus sur Wikipedia" */
+.wiki-link {
+  display: inline-flex; /* Flex pour aligner l'icône et le texte */
+  align-items: center;
+  gap: 10px;
+  background-color: #0056b3; /* Bleu assorti au header */
+  color: white;
+  padding: 15px 25px;
+  border-radius: 5px;
+  text-decoration: none; /* Supprime le soulignement du lien */
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.2s; /* Animation fluide au survol */
+}
+
+/* Au survol : bleu plus foncé + légère montée */
+.wiki-link:hover {
+  background-color: #004494; /* Bleu plus foncé */
+  transform: translateY(-2px); /* Monte de 2px */
+}
